@@ -81,6 +81,32 @@ export default {
           busy: "rgb(239 68 68)",
           offline: "rgb(156 163 175)",
         },
+        aqi: {
+          good: {
+            DEFAULT: "hsl(var(--aqi-good) / <alpha-value>)",
+            foreground: "hsl(var(--aqi-good-foreground) / <alpha-value>)",
+          },
+          moderate: {
+            DEFAULT: "hsl(var(--aqi-moderate) / <alpha-value>)",
+            foreground: "hsl(var(--aqi-moderate-foreground) / <alpha-value>)",
+          },
+          sensitive: {
+            DEFAULT: "hsl(var(--aqi-sensitive) / <alpha-value>)",
+            foreground: "hsl(var(--aqi-sensitive-foreground) / <alpha-value>)",
+          },
+          unhealthy: {
+            DEFAULT: "hsl(var(--aqi-unhealthy) / <alpha-value>)",
+            foreground: "hsl(var(--aqi-unhealthy-foreground) / <alpha-value>)",
+          },
+          veryUnhealthy: {
+            DEFAULT: "hsl(var(--aqi-very-unhealthy) / <alpha-value>)",
+            foreground: "hsl(var(--aqi-very-unhealthy-foreground) / <alpha-value>)",
+          },
+          hazardous: {
+            DEFAULT: "hsl(var(--aqi-hazardous) / <alpha-value>)",
+            foreground: "hsl(var(--aqi-hazardous-foreground) / <alpha-value>)",
+          },
+        },
       },
       fontFamily: {
         sans: ["var(--font-sans)"],
@@ -96,10 +122,25 @@ export default {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
         },
+        "pulse-dot": {
+          "0%, 100%": { opacity: "1" },
+          "50%": { opacity: "0.5" },
+        },
+        "fade-in": {
+          "0%": { opacity: "0", transform: "translateY(10px)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
+        },
+        "slide-up": {
+          "0%": { opacity: "0", transform: "translateY(20px)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        "pulse-dot": "pulse-dot 2s ease-in-out infinite",
+        "fade-in": "fade-in 0.3s ease-out",
+        "slide-up": "slide-up 0.4s ease-out",
       },
     },
   },
