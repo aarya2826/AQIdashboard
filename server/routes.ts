@@ -47,7 +47,8 @@ export async function registerRoutes(
   
   app.get("/api/aqi", async (req, res) => {
     try {
-      const url = `${AQI_API_URL}?api-key=${API_KEY}&format=json&limit=500`;
+      // Increase limit to capture more city/station records from the API
+      const url = `${AQI_API_URL}?api-key=${API_KEY}&format=json&limit=10000`;
       
       const apiResponse = await fetchWithCache(url);
       
@@ -71,7 +72,7 @@ export async function registerRoutes(
 
   app.get("/api/aqi/raw", async (req, res) => {
     try {
-      const url = `${AQI_API_URL}?api-key=${API_KEY}&format=json&limit=500`;
+      const url = `${AQI_API_URL}?api-key=${API_KEY}&format=json&limit=10000`;
       
       const apiResponse = await fetchWithCache(url);
       
